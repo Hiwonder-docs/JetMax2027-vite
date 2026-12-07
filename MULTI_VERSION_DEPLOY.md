@@ -7,7 +7,7 @@
 | `latest` | Latest | https://wiki.hiwonder.com/projects/JetMax2027/en/latest/ |
 | `orin-nano` | Jetson Orin Nano | https://wiki.hiwonder.com/projects/JetMax2027/en/orin-nano/ |
 
-Latest 暂时显示 JetMax2027 首页，首次进入会弹出版本选择框，可选择 Orin Nano 教程。
+Latest 仅作为版本选择中转页，首次进入会弹出版本选择框，可选择 Orin Nano 教程。
 同一标签页会记住已确认的选择，首页 Choose version 按钮可再次打开弹窗。
 Orin Nano 根入口自动跳转到
 `docs/1.%20JetMax%20User%20Manual.html`。

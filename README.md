@@ -7,7 +7,7 @@ JetMax2027 的 VitePress 英文文档站，提供两个独立版本：
 | Latest | `content/latest/` | https://wiki.hiwonder.com/projects/JetMax2027/en/latest/ |
 | Jetson Orin Nano | `content/orin-nano/` | https://wiki.hiwonder.com/projects/JetMax2027/en/orin-nano/ |
 
-Latest 暂时保留版本首页，教程后续补充。Orin Nano 首页自动进入 JetMax 用户手册。
+Latest 仅作为版本选择中转页。Orin Nano 首页自动进入 JetMax 用户手册。
 
 首次进入 Latest 时显示版本选择弹窗；同一标签页会记住已确认的选择，
 也可随时点击首页的 **Choose version** 按钮重新打开。
