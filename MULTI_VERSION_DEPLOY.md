@@ -7,7 +7,9 @@
 | `latest` | Latest | https://wiki.hiwonder.com/projects/JetMax2027/en/latest/ |
 | `orin-nano` | Jetson Orin Nano | https://wiki.hiwonder.com/projects/JetMax2027/en/orin-nano/ |
 
-Latest 暂时显示 JetMax2027 首页，教程待补充。Orin Nano 根入口自动跳转到
+Latest 暂时显示 JetMax2027 首页，首次进入会弹出版本选择框，可选择 Orin Nano 教程。
+同一标签页会记住已确认的选择，首页 Choose version 按钮可再次打开弹窗。
+Orin Nano 根入口自动跳转到
 `docs/1.%20JetMax%20User%20Manual.html`。
 
 ## 目录约定
@@ -101,9 +103,12 @@ location /projects/JetMax2027/en/orin-nano/ {
 
 ## 发布检查
 
-- Latest 入口显示 JetMax2027 首页及教程待补充提示。
+- Latest 首次进入显示版本选择框，选择 Orin Nano 后进入用户手册。
 - Orin Nano 入口跳转到 JetMax 用户手册，侧边栏展示现有课程。
-- Version 菜单仅包含 Latest 和 Jetson Orin Nano，切换后进入目标版本首页。
+- 桌面导航和手机右上角菜单均有 Version，包含 Latest 和 Jetson Orin Nano；
+  选择 Latest 返回选择首页，选择 Orin Nano 进入用户手册。
+- 带锚点链接及目录点击定位到对应章节；图片占位和短时校正减少图片缓存引起的位移，
+  用户主动滚动后停止校正。
 - HTML、JS、CSS、图片及字体均从当前版本路径加载。
 - 发布两个版本时保留各自目录，避免相互覆盖。
 

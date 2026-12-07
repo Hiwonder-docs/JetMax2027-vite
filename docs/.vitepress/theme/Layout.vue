@@ -5,103 +5,11 @@ import { inBrowser, useData, useRoute, withBase } from 'vitepress'
 import PageRedirect from './PageRedirect.vue'
 import ImageViewer from './ImageViewer.vue'
 import FeedbackWidget from './FeedbackWidget.vue'
+import { useStableAnchor } from './useStableAnchor'
 
 const { frontmatter } = useData()
 const route = useRoute()
-
-const ALL_VERSIONS = ['latest', 'orin-nano']
-const VERSION_LABELS: Record<string, string> = {
-  'latest': 'Latest',
-  'orin-nano': 'Jetson Orin Nano'
-}
-
-function detectCurrentVersion(): string {
-  if (!inBrowser) return ALL_VERSIONS[0]
-  for (const v of ALL_VERSIONS) {
-    if (location.pathname.includes(`/en/${v}/`)) return v
-  }
-  return ALL_VERSIONS[0]
-}
-
-function injectVersionSwitcher() {
-  if (!inBrowser) return
-  const navList = document.querySelector('.VPNavBarMenu')
-  if (!navList) return
-  if (navList.querySelector('.version-switcher')) return
-
-  const current = detectCurrentVersion()
-
-  const li = document.createElement('li')
-  li.className = 'version-switcher'
-  const itemsHtml = ALL_VERSIONS
-    .map(v => `<li class="version-switcher__item ${current === v ? 'is-selected' : ''}" data-version="${v}">${VERSION_LABELS[v]}</li>`)
-    .join('')
-
-  li.innerHTML = `
-    <span class="version-switcher__label">Version</span>
-    <button type="button" class="version-switcher__trigger">
-      <span class="version-switcher__name">${VERSION_LABELS[current]}</span>
-    </button>
-    <ul class="version-switcher__menu" style="display:none">
-      ${itemsHtml}
-    </ul>
-  `
-
-  const trigger = li.querySelector('.version-switcher__trigger') as HTMLButtonElement
-  const menu = li.querySelector('.version-switcher__menu') as HTMLElement
-
-  trigger.addEventListener('click', (e) => {
-    e.stopPropagation()
-    menu.style.display = menu.style.display === 'none' ? 'block' : 'none'
-  })
-
-  document.addEventListener('click', (e) => {
-    if (!li.contains(e.target as Node)) menu.style.display = 'none'
-  })
-
-  li.querySelectorAll('.version-switcher__item').forEach(item => {
-    item.addEventListener('click', (e) => {
-      e.preventDefault()
-      e.stopPropagation()
-      const ver = (item as HTMLElement).dataset.version!
-      if (ver !== current) {
-        const versionRootPattern = new RegExp(`/en/${current}(?:/.*)?$`)
-        const newPath = location.pathname.replace(versionRootPattern, `/en/${ver}/`)
-        window.location.replace(newPath)
-      }
-      menu.style.display = 'none'
-    })
-  })
-
-  navList.insertBefore(li, navList.firstChild)
-}
-
-function interceptCrossVersionLinks() {
-  if (!inBrowser) return
-  document.addEventListener('click', (e) => {
-    const link = (e.target as HTMLElement)?.closest('a') as HTMLAnchorElement | null
-    if (!link) return
-
-    const href = link.getAttribute('href') || ''
-    if (!href || href.startsWith('http://') || href.startsWith('https://')) return
-
-    const currentVersion = detectCurrentVersion()
-    const otherVersions = ALL_VERSIONS.filter(v => v !== currentVersion)
-
-    for (const otherVersion of otherVersions) {
-      if (href.includes(`/en/${otherVersion}/`)) {
-        e.preventDefault()
-        e.stopPropagation()
-        const origin = window.location.origin
-        const targetPath = href.startsWith('/')
-          ? href
-          : new URL(href, window.location.href).pathname
-        window.location.replace(origin + targetPath)
-        break
-      }
-    }
-  }, true)
-}
+useStableAnchor()
 
 function decodePath(path: string) {
   try {
@@ -133,7 +41,7 @@ function getPathWithoutBase(path: string) {
 const isRedirectEntryRoute = computed(() => {
   const currentPath = inBrowser ? window.location.pathname : route.path
   const pathWithoutBase = getPathWithoutBase(currentPath)
-  return pathWithoutBase === '/' || pathWithoutBase === '/index.html' || pathWithoutBase === '/page/' || pathWithoutBase === '/page/index.html'
+  return pathWithoutBase === '/' || pathWithoutBase === '/index.html' || pathWithoutBase === '/docs/' || pathWithoutBase === '/docs/index.html' || pathWithoutBase === '/page/' || pathWithoutBase === '/page/index.html'
 })
 const isRedirectPage = computed(() => frontmatter.value.layout === 'page-redirect' && isRedirectEntryRoute.value)
 
@@ -1090,8 +998,6 @@ onMounted(() => {
   document.addEventListener('click', handleLightboxDocumentClick)
   document.addEventListener('keydown', handleLightboxDocumentKeydown)
   patchLogoLink()
-  injectVersionSwitcher()
-  interceptCrossVersionLinks()
   scheduleImageEnhancement()
   scheduleModuleEnhancement()
 })
@@ -1104,7 +1010,6 @@ watch(
     resetLazyImageRuntime(getDocRoot())
     await nextTick()
     patchLogoLink()
-  injectVersionSwitcher()
     scheduleImageEnhancement()
     scheduleModuleEnhancement()
   }

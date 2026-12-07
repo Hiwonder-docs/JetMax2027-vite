@@ -559,7 +559,9 @@ function prepareHardLazyImageTag(tag: string) {
 }
 
 function prepareHardLazyImages(code: string) {
-  return code.replace(/<img\b[^>]*>/g, prepareHardLazyImageTag)
+  return code.replace(/<img\b[^>]*>/g, (tag) =>
+    prepareHardLazyImageTag(addImageAspectRatioToTag(tag))
+  )
 }
 
 function escapeHtmlAttribute(value: string) {
@@ -796,6 +798,7 @@ export default defineConfig({
       }
     },
     nav: [
+      { component: 'VersionSwitcher' },
       { text: 'Home', link: 'https://www.hiwonder.net/', target: '_self' }
     ],
     sidebar: getSidebar()

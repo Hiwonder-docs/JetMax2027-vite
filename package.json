@@ -1,5 +1,6 @@
 {
   "scripts": {
+    "test": "node --test",
     "build": "npm run build:all",
     "dev": "node scripts/build_version.mjs latest --dev",
     "dev:orin-nano": "node scripts/build_version.mjs orin-nano --dev",
