@@ -41,11 +41,12 @@ async function renderSwitcher(version, screenMenu) {
   return renderToString(vue.createSSRApp({ render: () => vue.h(component, { screenMenu }) }))
 }
 
-test('desktop menu identifies Latest and links to the Orin Nano user manual', async () => {
+test('desktop menu identifies Latest and links to the hardware user manuals', async () => {
   const html = await renderSwitcher('latest', false)
   assert.match(html, /aria-label="Version: Latest"/)
   assert.match(html, /id="version-switcher-desktop"/)
   assert.match(html, /href="\/projects\/JetMax2027\/en\/orin-nano\/docs\/1\.%20JetMax%20User%20Manual\.html" target="_self"/)
+  assert.match(html, /href="\/projects\/JetMax2027\/en\/raspberrypi\/docs\/1\.%20JetMax%20User%20Manual\.html" target="_self"/)
 })
 
 test('mobile menu has its own controls and identifies the active Orin Nano version', async () => {
@@ -58,8 +59,9 @@ test('mobile menu has its own controls and identifies the active Orin Nano versi
 })
 
 test('the homepage chooser offers tutorial versions and excludes the Latest landing page', () => {
-  assert.equal(versions.kitVersions.length, 1)
+  assert.equal(versions.kitVersions.length, 2)
   assert.equal(versions.kitVersions[0].id, 'orin-nano')
+  assert.equal(versions.kitVersions[1].id, 'raspberrypi')
   assert.ok(!versions.kitVersions.some(({ id }) => id === 'latest'))
   const home = readFileSync(new URL('../content/latest/docs/index.md', import.meta.url), 'utf8')
   assert.match(home, /<KitVersionGuide\s*\/>/)

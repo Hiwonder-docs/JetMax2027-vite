@@ -13,7 +13,7 @@ if (!version) {
   process.exit(1)
 }
 
-const validVersions = ['latest', 'orin-nano']
+const validVersions = ['latest', 'orin-nano', 'raspberrypi']
 if (!validVersions.includes(version)) {
   console.error(`Invalid version: ${version}`)
   console.error(`Valid versions: ${validVersions.join(', ')}`)

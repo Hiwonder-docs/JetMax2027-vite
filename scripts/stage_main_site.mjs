@@ -10,8 +10,8 @@ const repositoryRoot = join(__dirname, '..')
 const projectName = 'JetMax2027'
 const version = process.env.DOCS_VERSION || process.argv[2]
 
-if (!['latest', 'orin-nano'].includes(version)) {
-  console.error('Version must be latest or orin-nano')
+if (!['latest', 'orin-nano', 'raspberrypi'].includes(version)) {
+  console.error('Version must be latest, orin-nano, or raspberrypi')
   process.exit(1)
 }
 

@@ -4,13 +4,15 @@
     "build": "npm run build:all",
     "dev": "node scripts/build_version.mjs latest --dev",
     "dev:orin-nano": "node scripts/build_version.mjs orin-nano --dev",
+    "dev:raspberrypi": "node scripts/build_version.mjs raspberrypi --dev",
     "docs:dev": "npm run dev",
     "docs:build": "npm run build:latest",
     "docs:preview": "vitepress preview docs",
     "docs:stage-main": "node scripts/stage_main_site.mjs",
     "build:latest": "node scripts/build_version.mjs latest",
     "build:orin-nano": "node scripts/build_version.mjs orin-nano",
-    "build:all": "npm run build:latest && npm run build:orin-nano"
+    "build:raspberrypi": "node scripts/build_version.mjs raspberrypi",
+    "build:all": "npm run build:latest && npm run build:orin-nano && npm run build:raspberrypi"
   },
   "dependencies": {
     "vitepress": "^1.6.4"

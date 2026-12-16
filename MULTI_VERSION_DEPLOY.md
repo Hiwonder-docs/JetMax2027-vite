@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | `latest` | Latest | https://wiki.hiwonder.com/projects/JetMax2027/en/latest/ |
 | `orin-nano` | Jetson Orin Nano | https://wiki.hiwonder.com/projects/JetMax2027/en/orin-nano/ |
+| `raspberrypi` | Raspberry Pi 5 | https://wiki.hiwonder.com/projects/JetMax2027/en/raspberrypi/ |
 
 Latest 仅作为版本选择中转页，首次进入会弹出版本选择框，可选择 Orin Nano 教程。
 同一标签页会记住已确认的选择，首页 Choose version 按钮可再次打开弹窗。
@@ -24,6 +25,11 @@ content/
     docs/1. JetMax User Manual.md
     docs/...
     _static/
+  raspberrypi/
+    docs/index.md
+    docs/1. JetMax User Manual.md
+    docs/...
+    _static/
 docs/
   .vitepress/                 # 共享配置与主题
   public/                    # 共享 logo、favicon
@@ -32,6 +38,7 @@ docs/
 projects/JetMax2027/en/
   latest/                    # Latest 发布文件
   orin-nano/                 # Orin Nano 发布文件
+  raspberrypi/               # Raspberry Pi 5 发布文件
 ```
 
 修改教程时请编辑 `content/` 中的源文件。构建会覆盖 `docs/docs/` 和 `docs/_static/`，
@@ -43,9 +50,11 @@ projects/JetMax2027/en/
 npm ci
 npm run dev                  # 开发 Latest
 npm run dev:orin-nano        # 开发 Orin Nano
+npm run dev:raspberrypi      # 开发 Raspberry Pi 5
 npm run build:latest         # 构建并暂存 Latest
 npm run build:orin-nano      # 构建并暂存 Orin Nano
-npm run build:all            # 依次构建两个版本
+npm run build:raspberrypi    # 构建并暂存 Raspberry Pi 5
+npm run build:all            # 依次构建三个版本
 ```
 
 `npm run build` 与 `npm run build:all` 等价。不要同时运行不同版本的命令，
@@ -56,6 +65,7 @@ npm run build:all            # 依次构建两个版本
 ```text
 latest     -> /projects/JetMax2027/en/latest/
 orin-nano  -> /projects/JetMax2027/en/orin-nano/
+raspberrypi -> /projects/JetMax2027/en/raspberrypi/
 ```
 
 构建结束后，脚本自动复制产物到对应的 `projects/` 目录，并将 PNG/JPEG 转成 WebP。
@@ -91,6 +101,12 @@ location /projects/JetMax2027/en/latest/ {
 
 location /projects/JetMax2027/en/orin-nano/ {
     proxy_pass https://<USER>.github.io/JetMax2027-vite/projects/JetMax2027/en/orin-nano/;
+    proxy_set_header Host <USER>.github.io;
+    proxy_ssl_server_name on;
+}
+
+location /projects/JetMax2027/en/raspberrypi/ {
+    proxy_pass https://<USER>.github.io/JetMax2027-vite/projects/JetMax2027/en/raspberrypi/;
     proxy_set_header Host <USER>.github.io;
     proxy_ssl_server_name on;
 }

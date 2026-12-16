@@ -6,6 +6,7 @@ JetMax2027 的 VitePress 英文文档站，提供两个独立版本：
 | --- | --- | --- |
 | Latest | `content/latest/` | https://wiki.hiwonder.com/projects/JetMax2027/en/latest/ |
 | Jetson Orin Nano | `content/orin-nano/` | https://wiki.hiwonder.com/projects/JetMax2027/en/orin-nano/ |
+| Raspberry Pi 5 | `content/raspberrypi/` | https://wiki.hiwonder.com/projects/JetMax2027/en/raspberrypi/ |
 
 Latest 仅作为版本选择中转页。Orin Nano 首页自动进入 JetMax 用户手册。
 
@@ -22,6 +23,7 @@ Latest 仅作为版本选择中转页。Orin Nano 首页自动进入 JetMax 用�
 npm ci
 npm run dev                 # Latest
 npm run dev:orin-nano       # Jetson Orin Nano
+npm run dev:raspberrypi     # Raspberry Pi 5
 ```
 
 访问终端显示的本地地址（包含对应的 `/projects/JetMax2027/en/<version>/` 路径）。
@@ -35,6 +37,7 @@ npm run dev:orin-nano       # Jetson Orin Nano
 npm run build              # 构建并暂存两个版本，等同于 build:all
 npm run build:latest        # 仅构建 Latest
 npm run build:orin-nano     # 仅构建 Jetson Orin Nano
+npm run build:raspberrypi   # 仅构建 Raspberry Pi 5
 ```
 
 构建自动复制版本内容、设置 base path、运行 VitePress，再将结果暂存到：
@@ -42,6 +45,7 @@ npm run build:orin-nano     # 仅构建 Jetson Orin Nano
 ```text
 projects/JetMax2027/en/latest/
 projects/JetMax2027/en/orin-nano/
+projects/JetMax2027/en/raspberrypi/
 ```
 
 暂存时会将 PNG/JPEG 图片转为 WebP，并更新资源引用。
