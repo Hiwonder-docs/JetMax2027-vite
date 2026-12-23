@@ -1,0 +1,8 @@
+﻿=== changed paths grouped by version ===
+content/latest changed: 0
+content/orin-nano changed: 0
+content/raspberrypi changed: 406
+?? .tmp_scope.txt
+=== all non-raspberrypi changes (above should be empty) ===
+=== untracked ===
+.tmp_scope.txt
